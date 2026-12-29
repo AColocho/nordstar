@@ -1,0 +1,34 @@
+name: Data submission
+description: "Submit a capture file made with the Nordstar capture wizard."
+title: "Data: <file name>"
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run the capture wizard (see the README) and attach the JSON file it saves in `data/<model>/<year>/`.
+        Your car's details are already in the file, so there is no need to enter them here.
+        If GitHub does not accept the `.json` file, put it in a `.zip` and attach that.
+  - type: textarea
+    id: files
+    attributes:
+      label: Capture file
+      description: Drag the JSON file here. One file per run of the wizard.
+    validations:
+      required: true
+  - type: textarea
+    id: comments
+    attributes:
+      label: Anything to add or correct (optional)
+      description: For example, a detail you entered wrongly in the wizard. Never include a VIN, serial number, licence plate or order number.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I attached files made by the capture wizard and did not add my VIN, serial numbers or other identifying details.
+          required: true
+        - label: The data comes from a vehicle I own or am authorised to read.
+          required: true
+        - label: I release this submission under CC BY-SA 4.0.
+          required: true
