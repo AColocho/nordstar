@@ -1,0 +1,36 @@
+{
+  "catalog_version": 1,
+  "models": [
+    {"name": "Polestar 2", "slug": "polestar-2", "years": [2020, 2021, 2022, 2023, 2024, 2025, 2026]}
+  ],
+  "markets": ["United States", "Canada", "United Kingdom", "Germany", "Sweden", "Norway", "Netherlands", "Belgium", "Other EU country", "China", "Australia", "Other"],
+  "drivetrains": ["Standard range single motor", "Long range single motor", "Long range dual motor", "BST edition"],
+  "packages": ["Pilot", "Plus", "Performance", "Climate"],
+  "options": ["Pixel LED headlights", "Tow bar", "20-inch wheels"],
+  "reads": [
+    {"did": "F120", "label": "diagnostic_part_number"},
+    {"did": "F12A", "label": "hardware_part_number"},
+    {"did": "F12B", "label": "hardware_part_number_alt"},
+    {"did": "F12E", "label": "software_part_numbers"},
+    {"did": "F106", "label": "ecarconfig"},
+    {"did": "C010", "label": "build_list"},
+    {"did": "C011", "label": "car_config"}
+  ],
+  "ecus": [
+    {"name": "VGM", "address": "1002"}, {"name": "TCAM", "address": "1021"}, {"name": "IHU", "address": "1201"},
+    {"name": "AUD", "address": "1212"}, {"name": "CSD", "address": "1241"}, {"name": "ASDM", "address": "1401"},
+    {"name": "RML", "address": "1416"}, {"name": "RMR", "address": "1417"}, {"name": "FLC2", "address": "1421"},
+    {"name": "WAM", "address": "1431"}, {"name": "SODL", "address": "1432"}, {"name": "SODR", "address": "1433"},
+    {"name": "FLR", "address": "1451"}, {"name": "VCU1", "address": "1602"}, {"name": "PSCM", "address": "1612"},
+    {"name": "SCL", "address": "1615"}, {"name": "SAS", "address": "1616"}, {"name": "ECM", "address": "1630"},
+    {"name": "EGSM", "address": "1633"}, {"name": "OBC", "address": "1634"}, {"name": "BECM", "address": "1635"},
+    {"name": "IEM", "address": "1637"}, {"name": "ESM", "address": "163A"}, {"name": "IHFA", "address": "1692"},
+    {"name": "BCM2", "address": "16A1"}, {"name": "DIM", "address": "1801"}, {"name": "CEM", "address": "1A01"},
+    {"name": "CCM", "address": "1A11"}, {"name": "DDM", "address": "1A12"}, {"name": "PDM", "address": "1A13"},
+    {"name": "POT", "address": "1A15"}, {"name": "OHC", "address": "1B22"}, {"name": "PAKM", "address": "1B31"},
+    {"name": "WPC", "address": "1B41"}, {"name": "BBS", "address": "1B51"}, {"name": "IMS", "address": "1B52"},
+    {"name": "BMS", "address": "1B61"}, {"name": "SWM", "address": "1B91"}, {"name": "HCML", "address": "1BB3"},
+    {"name": "HCMR", "address": "1BB4"}, {"name": "PXMR", "address": "1BBA"}, {"name": "PXML", "address": "1BBC"},
+    {"name": "SRS", "address": "1C01"}
+  ]
+}
