@@ -39,11 +39,13 @@ class FakeCar:
 
     def __init__(self, fixture=FIXTURE):
         self.fixture, self.requests, self.alive_replies, self.announce = fixture, [], 0, True
+        self.closed = False
         self.server = socket.create_server(("127.0.0.1", 0))
         self.port = self.server.getsockname()[1]
         self.udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.udp.bind(("127.0.0.1", self.port))
-        threading.Thread(target=self.serve, daemon=True).start()
+        self._serve_thread = threading.Thread(target=self.serve, daemon=True)
+        self._serve_thread.start()
         threading.Thread(target=self.serve_udp, daemon=True).start()
 
     def serve_udp(self):
@@ -58,10 +60,13 @@ class FakeCar:
                 self.udp.sendto(nc.frame(0x0004, body), peer)
 
     def serve(self):
-        while True:
+        while not self.closed:
             try:
                 conn, _ = self.server.accept()
             except OSError:
+                return
+            if self.closed:
+                conn.close()
                 return
             threading.Thread(target=self.handle, args=(conn,), daemon=True).start()
 
@@ -91,8 +96,14 @@ class FakeCar:
                                                   + bytes.fromhex(reply)))
 
     def close(self):
+        self.closed = True
+        try:
+            self.server.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
         self.server.close()
         self.udp.close()
+        self._serve_thread.join(timeout=1)
 
 
 ANSWERS = [
